@@ -1,6 +1,6 @@
 # Clift に同梱している FFmpeg のソースコード
 
-Clift(Windows 版 0.1.2 から 0.1.8)は、FFmpeg を LGPL 構成でビルドした `ffmpeg.exe` を、改変せずに同梱しています。このリポジトリは、そのソースコードを配るためのものです。Clift 本体のコードは含みません。
+Clift(Windows 版 0.1.2 以降。このビルドを使う版)は、FFmpeg を LGPL 構成でビルドした `ffmpeg.exe` を、改変せずに同梱しています。このリポジトリは、そのソースコードを配るためのものです。Clift 本体のコードは含みません。
 
 - 同梱しているビルド: `ffmpeg-n9.0.2-39-g7adfbe40dc-win64-lgpl-9.0.zip`([BtbN/FFmpeg-Builds `autobuild-2026-10-31-12-59`](https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-10-31-12-59))
 - ソース一式: [Releases](../../releases) の添付ファイル
@@ -19,4 +19,4 @@ Clift(Windows 版 0.1.2 から 0.1.8)は、FFmpeg を LGPL 構成でビルドし
 
 ## English
 
-Corresponding source for the unmodified LGPL build of `ffmpeg.exe` shipped with Clift for Windows (0.1.2 to 0.1.8). See the release assets. Build with the included FFmpeg-Builds scripts: `./build.sh win64 lgpl 9.0`.
+Corresponding source for the unmodified LGPL build of `ffmpeg.exe` shipped with Clift for Windows (0.1.2 and later versions using this build). See the release assets. Build with the included FFmpeg-Builds scripts: `./build.sh win64 lgpl 9.0`.
