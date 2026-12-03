@@ -1,0 +1,28 @@
+name: Collect licence texts
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  licences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Keep the licence documents from the released sources
+        run: |
+          set -euo pipefail
+          U=https://github.com/$GITHUB_REPOSITORY/releases/download/ffmpeg-n9.0.2-39-g7adfbe40dc-lgpl
+          mkdir out
+          curl -fsSL $U/SHA256SUMS -o out/SHA256SUMS
+          curl -fsSL $U/libraries.tar | python3 -I collect_licences.py > out/libraries.json
+          curl -fsSL $U/ffmpeg-7adfbe40.tar.xz -o ffmpeg.tar.xz
+          grep -E ' (ffmpeg-7adfbe40.tar.xz)$' out/SHA256SUMS | sed 's/ffmpeg-7adfbe40.tar.xz/ffmpeg.tar.xz/' | sha256sum -c
+          grep -q "$(python3 -I -c 'import json;print(json.load(open("out/libraries.json"))["sha256"])')  libraries.tar" out/SHA256SUMS
+          tar -xJf ffmpeg.tar.xz -C out ffmpeg/LICENSE.md ffmpeg/COPYING.LGPLv2.1 ffmpeg/COPYING.LGPLv3 ffmpeg/COPYING.GPLv3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: licences
+          path: out
+          retention-days: 1
