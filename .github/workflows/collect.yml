@@ -37,7 +37,7 @@ jobs:
           curl -fsSL -o ffmpeg.zip "https://github.com/BtbN/FFmpeg-Builds/releases/download/$RELEASE/$FILE"
           echo "$SHA256  ffmpeg.zip" | sha256sum -c
           unzip -j -q ffmpeg.zip '*/bin/ffmpeg.exe' -d bin
-          grep -a -o -- '--prefix=[ -~]*--enable-version3[ -~]*' bin/ffmpeg.exe | head -1 > assets/configuration.txt
+          grep -a -o -- '--prefix=[ -~]*--enable-version3[ -~]*' bin/ffmpeg.exe | sed -n 1p > assets/configuration.txt
           test -s assets/configuration.txt
           # every external library switched on in the binary should come from a collected stage (others are listed)
           for f in $(grep -o -- '--enable-[a-z0-9_-]*' assets/configuration.txt | sort -u); do
